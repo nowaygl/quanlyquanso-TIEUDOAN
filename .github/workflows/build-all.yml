@@ -138,14 +138,15 @@ jobs:
           npx cap sync android
 
       - name: Gắn biểu tượng ứng dụng cho Android
-        run: |
-          if [ -f "assets/icon.png" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              cp -f assets/icon.png "$dir/ic_launcher.png" || true
-              cp -f assets/icon.png "$dir/ic_launcher_round.png" || true
-              cp -f assets/icon.png "$dir/ic_launcher_foreground.png" || true
-            done
-          fi
+        run: if [ -f "assets/icon.png" ]; then
+  for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+    if [ -d "$dir" ]; then
+      cp -f assets/icon.png "$dir/ic_launcher.png"
+      cp -f assets/icon.png "$dir/ic_launcher_round.png"
+      cp -f assets/icon.png "$dir/ic_launcher_foreground.png"
+    fi
+  done
+fi
 
       - name: Biên dịch Android APK (sử dụng Android SDK cài sẵn)
         run: |
